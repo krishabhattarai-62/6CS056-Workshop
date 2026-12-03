@@ -1,41 +1,45 @@
-<h1>Register</h1>
+<x-layouts.app title="Register">
 
-<form action="{{ route('register') }}" method="POST">
-    @csrf
+    <h1>Register</h1>
 
-    <div class="form-group">
-        <label>Name</label>
-        <input type="text" name="name"
-               value="{{ old('name') }}" required>
+    <form action="{{ route('register') }}" method="POST">
+        @csrf
 
-        @error('name')
-            <p class="error">{{ $message }}</p>
-        @enderror
-    </div>
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name"
+                   value="{{ old('name') }}" required>
 
-    <div class="form-group">
-        <label>Email</label>
-        <input type="email" name="email"
-               value="{{ old('email') }}" required>
+            @error('name')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
 
-        @error('email')
-            <p class="error">{{ $message }}</p>
-        @enderror
-    </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email"
+                   value="{{ old('email') }}" required>
 
-    <div class="form-group">
-        <label>Password</label>
-        <input type="password" name="password" required>
+            @error('email')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
 
-        @error('password')
-            <p class="error">{{ $message }}</p>
-        @enderror
-    </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
 
-    <div class="form-group">
-        <label>Confirm Password</label>
-        <input type="password" name="password_confirmation" required>
-    </div>
+            @error('password')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
 
-    <button type="submit" class="btn">Register</button>
-</form>
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" name="password_confirmation" required>
+        </div>
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+</x-layouts.app>

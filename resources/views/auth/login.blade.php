@@ -1,26 +1,30 @@
-<h1>Login</h1>
+<x-layouts.app title="Login">
 
-<form action="{{ route('login') }}" method="POST">
-    @csrf
+    <h1>Login</h1>
 
-    <div class="form-group">
-        <label>Email</label>
-        <input type="email" name="email"
-               value="{{ old('email') }}" required>
+    <form action="{{ route('login') }}" method="POST">
+        @csrf
 
-        @error('email')
-            <p class="error">{{ $message }}</p>
-        @enderror
-    </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email"
+                   value="{{ old('email') }}" required>
 
-    <div class="form-group">
-        <label>Password</label>
-        <input type="password" name="password" required>
+            @error('email')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
 
-        @error('password')
-            <p class="error">{{ $message }}</p>
-        @enderror
-    </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
 
-    <button type="submit" class="btn">Login</button>
-</form>
+            @error('password')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+
+</x-layouts.app>
