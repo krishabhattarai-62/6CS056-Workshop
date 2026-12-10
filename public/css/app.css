@@ -160,3 +160,19 @@ button.btn {
 button.btn:hover {
     background: #1d4ed8;
 }
+
+.container > h1 + a.btn {
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.form-group input[type="search"] {
+    width: 250px;
+    max-width: 100%;
+    padding: 6px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+}
