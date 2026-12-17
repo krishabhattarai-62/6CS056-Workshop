@@ -1,30 +1,69 @@
 <x-layouts.app title="Login">
 
-    <h1>Login</h1>
+    <div class="mx-auto mt-8 max-w-md">
 
-    <form action="{{ route('login') }}" method="POST">
-        @csrf
+        <h1 class="mb-6 text-center text-2xl font-bold text-gray-900">
+            Login
+        </h1>
 
-        <div class="form-group">
-            <label>Email</label>
-            <input type="email" name="email"
-                   value="{{ old('email') }}" required>
+        <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
 
-            @error('email')
-                <p class="error">{{ $message }}</p>
-            @enderror
+            <form action="{{ route('login') }}" method="POST">
+                @csrf
+
+                <div class="mb-4">
+                    <label for="email"
+                           class="mb-1 block text-sm font-medium text-gray-700">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        required
+                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                    >
+
+                    @error('email')
+                        <p class="mt-1 text-sm text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <div class="mb-4">
+                    <label for="password"
+                           class="mb-1 block text-sm font-medium text-gray-700">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                    >
+
+                    @error('password')
+                        <p class="mt-1 text-sm text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full rounded-md bg-blue-600 px-5 py-2 font-medium text-white hover:bg-blue-700"
+                >
+                    Login
+                </button>
+
+            </form>
+
         </div>
-
-        <div class="form-group">
-            <label>Password</label>
-            <input type="password" name="password" required>
-
-            @error('password')
-                <p class="error">{{ $message }}</p>
-            @enderror
-        </div>
-
-        <button type="submit" class="btn">Login</button>
-    </form>
+    </div>
 
 </x-layouts.app>

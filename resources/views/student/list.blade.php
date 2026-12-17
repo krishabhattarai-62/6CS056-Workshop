@@ -1,49 +1,80 @@
-
 <x-layouts.app title="Students">
 
     <h1>Students</h1>
 
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
+    <!-- Create Student Button -->
+    <a href="{{ route('students.create') }}"
+       class="inline-block rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+        Create Student
+    </a>
 
     <!-- Search Input -->
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
+    <div class="mt-4 mb-4">
+
+        <label for="student-search" class="mb-1 block font-medium text-gray-700">
+            Search Students
+        </label>
 
         <input
             type="search"
             id="student-search"
             placeholder="Search by student name..."
+            class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
         >
+
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <!-- Students Table -->
+    <div class="overflow-x-auto">
 
-        <tbody id="student-table-body">
-            <tr>
-                <td colspan="5">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+        <table class="w-full min-w-[600px] border-collapse text-left">
+
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="border-b px-4 py-3">ID</th>
+                    <th class="border-b px-4 py-3">Name</th>
+                    <th class="border-b px-4 py-3">Email</th>
+                    <th class="border-b px-4 py-3">Phone</th>
+                    <th class="border-b px-4 py-3">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="student-table-body">
+
+                <tr>
+                    <td colspan="5" class="px-4 py-4 text-center text-gray-500">
+                        Loading students...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
     <!-- Pagination Controls -->
-    <div class="pagination">
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-4">
 
-        <button type="button" id="previous-page" class="btn" disabled>
+        <button
+            type="button"
+            id="previous-page"
+            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500"
+            disabled
+        >
             Previous
         </button>
 
-        <span id="page-info">Page 1 of 1</span>
+        <span id="page-info" class="font-medium text-gray-700">
+            Page 1 of 1
+        </span>
 
-        <button type="button" id="next-page" class="btn" disabled>
+        <button
+            type="button"
+            id="next-page"
+            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500"
+            disabled
+        >
             Next
         </button>
 
@@ -95,15 +126,21 @@
                 studentTableBody.innerHTML = '';
 
                 if (data.students.length === 0) {
+
                     studentTableBody.innerHTML = `
                         <tr>
-                            <td colspan="5">No students found.</td>
+                            <td colspan="5" class="px-4 py-4 text-center text-gray-500">
+                                No students found.
+                            </td>
                         </tr>
                     `;
+
                 } else {
+
                     data.students.forEach(student => {
                         studentTableBody.innerHTML += buildTableRow(student);
                     });
+
                 }
 
                 // Update pagination
@@ -125,7 +162,7 @@
                     // Display error message to the user
                     studentTableBody.innerHTML = `
                         <tr>
-                            <td colspan="5" style="color: red; text-align: center;">
+                            <td colspan="5" class="py-3 text-center text-red-600">
                                 Unable to load students.
                                 Please check your internet connection and try again.
                             </td>
@@ -175,24 +212,43 @@
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
             return `
-                <tr>
-                    <td>${student.id}</td>
-                    <td>${student.name}</td>
-                    <td>${student.email}</td>
-                    <td>${student.phone}</td>
-                    <td>
-                        <a href="/students/${student.id}">View</a>
-                        <a href="/students/${student.id}/edit">Edit</a>
+                <tr class="hover:bg-gray-50">
 
-                        <form action="/students/${student.id}" method="POST" class="inline-form"
+                    <td class="border-b px-4 py-3">${student.id}</td>
+
+                    <td class="border-b px-4 py-3">${student.name}</td>
+
+                    <td class="border-b px-4 py-3">${student.email}</td>
+
+                    <td class="border-b px-4 py-3">${student.phone}</td>
+
+                    <td class="border-b px-4 py-3 whitespace-nowrap">
+
+                        <a href="/students/${student.id}"
+                           class="text-blue-600 hover:text-blue-800 hover:underline">
+                            View
+                        </a>
+
+                        <a href="/students/${student.id}/edit"
+                           class="ml-2 text-blue-600 hover:text-blue-800 hover:underline">
+                            Edit
+                        </a>
+
+                        <form action="/students/${student.id}" method="POST" class="inline"
                             onsubmit="return confirm('Are you sure you want to delete this record?')">
 
                             <input type="hidden" name="_token" value="${csrfToken}">
                             <input type="hidden" name="_method" value="DELETE">
 
-                            <button type="submit" class="btn">Delete</button>
+                            <button type="submit"
+                                class="ml-2 rounded-md bg-red-600 px-3 py-1 text-white hover:bg-red-700">
+                                Delete
+                            </button>
+
                         </form>
+
                     </td>
+
                 </tr>
             `;
         }
